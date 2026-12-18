@@ -754,7 +754,7 @@ function play(){
   if(P.playing||P.counting)return;
   $("#prEnd").hidden=true;P.ended=false;
   if(P.y>=P.H-1)P.y=P.y0;
-  const go=()=>{P.counting=null;$("#prCount").hidden=true;P.playing=true;P.last=performance.now();setPlayIcons();hud();wake(true)};
+  const go=()=>{P.counting=null;$("#prCount").hidden=true;P.playing=true;P.last=performance.now();setPlayIcons();hud(false);wake(true)};
   const n=S.settings.countdown;
   if(n>0&&P.y<=P.y0+2&&!P.voice){
     let k=n;const c=$("#prCount");c.hidden=false;c.textContent=k;hud(false);
