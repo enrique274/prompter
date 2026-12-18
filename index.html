@@ -831,6 +831,8 @@ function setLock(on){
 }
 function fullscreen(){
   const d=document.documentElement;
+  // App instalada que ya ocupa toda la pantalla: no se pide nada al navegador, solo se esconden los controles
+  if(self.matchMedia&&matchMedia("(display-mode: fullscreen)").matches&&!document.fullscreenElement){$("#prSet").hidden=true;$("#prOp").hidden=true;hud(false);return}
   if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}
   const req=d.requestFullscreen||d.webkitRequestFullscreen;
   if(!req)return toast("Este navegador no tiene pantalla completa (pasa en iPhone). Añade la app a la pantalla de inicio para verla sin barras.",5000);
